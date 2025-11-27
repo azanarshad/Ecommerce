@@ -15,7 +15,7 @@ const Login = () => {
   const onSubmitHandler = async (e) => {
     e.preventDefault()
     try {
-      if (currentState === 'Sign up') {
+      if (currentState === 'SignUp') {
         const response = await axios.post(backendUrl + '/api/user/register',{name,email,password})
         if(response.data.success === true){
           setToken(response.data.token);
@@ -81,7 +81,7 @@ const Login = () => {
         <p className="cursor-pointer">Forgot your Password?</p>
         {
           currentState === 'Login'
-          ? <p onClick={()=>setCurrentState('Sign Up')} className="cursor-pointer ">Create account</p>
+          ? <p onClick={()=>setCurrentState('SignUp')} className="cursor-pointer ">Create account</p>
           : <p onClick={()=>setCurrentState('Login')} className="cursor-pointer ">Login Here</p>
         }
       </div>
